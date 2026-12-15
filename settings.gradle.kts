@@ -8,6 +8,6 @@ pluginManagement {
     }
 
     plugins {
-        id("net.fabricmc.fabric-loom-remap") version providers.gradleProperty("fabric-loom-v")
+        id("net.fabricmc.fabric-loom") version providers.gradleProperty("fabric-loom-v")
     }
 }

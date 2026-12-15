@@ -1,5 +1,5 @@
 plugins {
-    id("net.fabricmc.fabric-loom-remap")
+    id("net.fabricmc.fabric-loom")
     `maven-publish`
 }
 
@@ -13,9 +13,8 @@ base {
 dependencies {
     // Minecraft & Fabric
     minecraft("com.mojang:minecraft:${property("minecraft-v")}")
-    mappings(loom.officialMojangMappings())
-    modImplementation("net.fabricmc:fabric-loader:${property("fabric-loader-v")}")
-    modImplementation("net.fabricmc.fabric-api:fabric-api:${property("fabric-api-v")}")
+    implementation("net.fabricmc:fabric-loader:${property("fabric-loader-v")}")
+    implementation("net.fabricmc.fabric-api:fabric-api:${property("fabric-api-v")}")
 }
 
 fabricApi {
@@ -27,15 +26,24 @@ fabricApi {
 tasks.processResources {
     val modVersion = project.version.toString()
     val modName = providers.gradleProperty("name").get()
+    val modId = providers.gradleProperty("id").get()
+    val minecraft = providers.gradleProperty("minecraft-v").get()
+    val fabricLoader = providers.gradleProperty("fabric-loader-v").get()
 
     inputs.property("version", modVersion)
     inputs.property("name", modName)
+    inputs.property("id", modId)
+    inputs.property("minecraft", minecraft)
+    inputs.property("fabricloader", fabricLoader)
 
     filesMatching("fabric.mod.json") {
         expand(
             mapOf(
                 "version" to modVersion,
-                "name" to modName
+                "name" to modName,
+                "id" to modId,
+                "minecraft" to minecraft,
+                "fabricLoader" to fabricLoader
             )
         )
     }
@@ -47,15 +55,19 @@ tasks.jar {
 
 java {
     toolchain {
-        languageVersion.set(JavaLanguageVersion.of(21))
+        languageVersion.set(JavaLanguageVersion.of(25))
     }
+
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
 }
 
 publishing {
     publications {
         create<MavenPublication>("mavenJava") {
-            artifact(tasks.remapJar)
-            artifact(tasks.remapSourcesJar)
+            artifact(tasks.jar)
+
+            artifactId = property("id").toString()
 
             pom {
                 name.set("example")
