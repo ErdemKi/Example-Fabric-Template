@@ -1,6 +1,9 @@
 # IntelliJ IDEA
 .idea/
 
+# Maven Publish
+maven-publish/
+
 # Gradle
 .gradle/
 build/
