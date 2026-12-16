@@ -1,5 +1,3 @@
-rootProject.name = "example"
-
 pluginManagement {
     repositories {
         maven("https://maven.fabricmc.net")
@@ -11,3 +9,5 @@ pluginManagement {
         id("net.fabricmc.fabric-loom") version providers.gradleProperty("fabric-loom-v")
     }
 }
+
+rootProject.name = "example"
